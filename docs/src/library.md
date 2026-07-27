@@ -1,9 +1,9 @@
-# Cartan.jl Library
+# MeshTopology.jl Library
 
 ```@index
-Pages = ["index.md","fiber.md","videos.md","library.md","plot.md"]
+Pages = ["index.md","library.md"]
 ```
 
 ```@autodocs
-Modules = [Cartan]
+Modules = [MeshTopology]
 ```
