@@ -26,24 +26,7 @@ import AbstractTensors
 import AbstractTensors: value
 import StaticVectors: countvalues
 
-export Values, resample
-
-"""
-    resample(m,i...)
-
-Resamples a ranged `ProductSpace` or related objects.
-"""
-resample(m::OneTo,i::Int) = LinRange(1,m.stop,i)
-resample(m::UnitRange,i::Int) = LinRange(m.start,m.stop,i)
-resample(m::StepRange,i::Int) = LinRange(m.start,m.stop,i)
-resample(m::LinRange,i::Int) = LinRange(m.start,m.stop,i)
-resample(m::StepRangeLen,i::Int) = Base.range_start_step_length(m[1],(step(m)*(m.len-1))/(i-1),i)
-resample(m::AbstractRange) = m
-resample(m::AbstractRange,i::NTuple{1,Int}) = resample(m,i...)
-resample(m::AbstractArray{T,0},::Tuple{}=size(m)) where T = m
-#resample(m::ProductSpace,i::NTuple=size(m)) = ProductSpace(resample.(split(m),i))
-resample(m::AbstractVector,i::NTuple{1,Int}) = resample(m,i...)
-resample(m::AbstractVector,i::Int=length(m)) = LinRange(m[1],m[end],i)
+export Values
 
 export CrossRange
 struct CrossRange <: AbstractVector{Int}
@@ -150,12 +133,6 @@ resize(m::CrossRange,i) = CrossRange(i)
 resize(m::ProductTopology{1},i) = ProductTopology(@inbounds resize(m.v[1],i))
 @generated function resize(m::ProductTopology{N},i) where N
     Expr(:call,:ProductTopology,Expr(:call,:Values,[j≠N ? :(@inbounds m.v[$j]) : :(@inbounds resize(m.v[$j],i)) for j ∈ countvalues(1,N)]...))
-end
-
-resample(m,i::Int...) = resample(m,i)
-resample(m::ProductTopology{1},i::NTuple{1}=size(m)) = ProductTopology(@inbounds resize(m.v[1],i[1]))
-@generated function resample(m::ProductTopology{N},i::NTuple{N}=size(m)) where N
-    Expr(:call,:ProductTopology,Expr(:call,:Values,[:(@inbounds resize(m.v[$j],i[$j])) for j ∈ countvalues(1,N)]...))
 end
 
 @generated Base.size(m::ProductTopology{N}) where N = :(($([:(size(@inbounds m.v[$i])...) for i ∈ 1:N]...),))

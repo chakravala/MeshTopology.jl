@@ -1,7 +1,7 @@
 name = "MeshTopology"
 uuid = "31b8f0e9-dcd2-4439-9f8c-2c86b5403e47"
 authors = ["Michael Reed"]
-version = "0.1.0"
+version = "0.2.0"
 
 [deps]
 AbstractTensors = "a8e43f4a-99b7-5565-8bf1-0165161caaea"

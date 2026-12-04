@@ -84,47 +84,7 @@ SphereTopology(n::Values{4,Int}) = QuotientTopology(Values(1,2,3,4,5,6,8,7),Valu
 SphereTopology(n::Values{5,Int}) = QuotientTopology(Values(1,2,3,4,5,6,7,8,10,9),Values(ProductTopology(OneTo(n[2]),OneTo(n[3]),OneTo(n[4]),CrossRange(n[5])),ProductTopology(OneTo(n[2]),OneTo(n[3]),OneTo(n[4]),CrossRange(n[5])),ProductTopology(OneTo(n[1]),OneTo(n[3]),OneTo(n[4]),CrossRange(n[5])),ProductTopology(OneTo(n[1]),OneTo(n[3]),OneTo(n[4]),CrossRange(n[5])),ProductTopology(OneTo(n[1]),OneTo(n[2]),OneTo(n[4]),CrossRange(n[5])),ProductTopology(OneTo(n[1]),OneTo(n[2]),OneTo(n[4]),CrossRange(n[5])),ProductTopology(OneTo(n[1]),OneTo(n[2]),OneTo(n[3]),CrossRange(n[5])),ProductTopology(OneTo(n[1]),OneTo(n[2]),OneTo(n[3]),CrossRange(n[5])),ProductTopology(n[1],n[2],n[3],n[4]),ProductTopology(n[1],n[2],n[3],n[4])),Values(1,2,3,4,5,6,7,8,9,10),n)
 GeographicTopology(n::Values{2,Int}) = QuotientTopology(Values(2,1,3,4),Values(ProductTopology(n[2]),ProductTopology(n[2]),ProductTopology(CrossRange(n[1])),ProductTopology(CrossRange(n[1]))),Values(1,2,3,4),n)
 
-OpenParameter(n::ProductTopology) = OpenParameter(n.v)
-OpenParameter(n::Values{1,Int}) = OpenTopology(PointArray(0,LinRange(0,1,n[1])))
-OpenParameter(n::Values{2,Int}) = OpenTopology(LinRange(0,1,n[1])⊕LinRange(0,1,n[2]))
-OpenParameter(n::Values{3,Int}) = OpenTopology(LinRange(0,1,n[1])⊕LinRange(0,1,n[2])⊕LinRange(0,1,n[3]))
-OpenParameter(n::Values{4,Int}) = OpenTopology(LinRange(0,1,n[1])⊕LinRange(0,1,n[2])⊕LinRange(0,1,n[3])⊕LinRange(0,1,n[4]))
-OpenParameter(n::Values{5,Int}) = OpenTopology(LinRange(0,1,n[1])⊕LinRange(0,1,n[2])⊕LinRange(0,1,n[3])⊕LinRange(0,1,n[4])⊕LinRange(0,1,n[5]))
-CylinderParameter(n::Values{2,Int}) = CylinderTopology(LinRange(-π,π,n[1])⊕LinRange(-1,1,n[2]))
-MobiusParameter(n::Values{2,Int}) = MobiusTopology(LinRange(-π,π,n[1])⊕LinRange(-1,1,n[2]))
-WingParameter(n::Values{2,Int}) = WingParameter(LinRange(0,1,n[1])⊕LinRange(-1,1,n[2]))
-MirrorParameter(n::Values{1,Int}) = MirrorTopology(PointArray(0,LinRange(0,2π,n[1])))
-MirrorParameter(n::Values{2,Int}) = MirrorTopology(LinRange(0,2π,n[1])⊕LinRange(0,1,n[2]))
-MirrorParameter(n::Values{3,Int}) = MirrorTopology(LinRange(0,2π,n[1])⊕LinRange(0,1,n[2])⊕LinRange(0,1,n[3]))
-MirrorParameter(n::Values{4,Int}) = MirrorTopology(LinRange(0,2π,n[1])⊕LinRange(0,1,n[2])⊕LinRange(0,1,n[3])⊕LinRange(0,1,n[4]))
-MirrorParameter(n::Values{5,Int}) = MirrorTopology(LinRange(0,2π,n[1])⊕LinRange(0,1,n[2])⊕LinRange(0,1,n[3])⊕LinRange(0,1,n[4])⊕LinRange(0,1,n[5]))
-ClampedParameter(n::Values{1,Int}) = ClampedTopology(PointArray(0,LinRange(0,2π,n[1])))
-ClampedParameter(n::Values{2,Int}) = ClampedTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2]))
-ClampedParameter(n::Values{3,Int}) = ClampedTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,2π,n[3]))
-ClampedParameter(n::Values{4,Int}) = ClampedTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,2π,n[3])⊕LinRange(0,2π,n[4]))
-ClampedParameter(n::Values{5,Int}) = ClampedTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,2π,n[3])⊕LinRange(0,2π,n[4])⊕LinRange(0,2π,n[5]))
-TorusParameter(n::Values{1,Int}) = TorusTopology(PointArray(0,LinRange(0,2π,n[1])))
-TorusParameter(n::Values{2,Int}) = TorusTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2]))
-TorusParameter(n::Values{3,Int}) = TorusTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,2π,n[3]))
-TorusParameter(n::Values{4,Int}) = TorusTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,2π,n[3])⊕LinRange(0,2π,n[4]))
-TorusParameter(n::Values{5,Int}) = TorusTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,2π,n[3])⊕LinRange(0,2π,n[4])⊕LinRange(0,2π,n[5]))
-HopfParameter(n::Values{2,Int}) = HopfTopology(LinRange(0,2π,n[2])⊕LinRange(0,4π,n[3]))
-HopfParameter(n::Values{3,Int}) = HopfTopology(LinRange(7π/16/n[1],7π/16,n[1])⊕LinRange(0,2π,n[2])⊕LinRange(0,4π,n[3]))
-KleinParameter(n::Values{2,Int}) = KleinTopology(LinRange(0,2π,n[1])⊕LinRange(0,2π,n[2]))
-ConeParameter(n::Values{2,Int}) = ConeTopology(LinRange(0,1,n[1])⊕LinRange(0,2π,n[2]))
-TubeParameter(n::Values{2,Int}) = TubeTopology(LinRange(-1,1,n[1])⊕LinRange(-π,π,n[2]))
-TubeParameter(n::Values{3,Int}) = TubeTopology(LinRange(0,1,n[1])⊕LinRange(-1,1,n[2])⊕LinRange(-π,π,n[3]))
-BallParameter(n::Values{1,Int}) = BallTopology(PointArray(0,LinRange(-1,1,n[1])))
-BallParameter(n::Values{2,Int}) = BallTopology(LinRange(0,1,n[1])⊕LinRange(-π,π,n[2]))
-BallParameter(n::Values{3,Int}) = BallTopology(LinRange(0,1,n[1])⊕LinRange(-π/2,π/2,n[2])⊕LinRange(-π,π,n[3]))
-BallParameter(n::Values{4,Int}) = BallTopology(LinRange(0,1,n[1])⊕LinRange(-π/2,π/2,n[2])⊕LinRange(-π/2,π/2,n[3])⊕LinRange(-π,π,n[4]))
-BallParameter(n::Values{5,Int}) = BallTopology(LinRange(0,1,n[1])⊕LinRange(-π/2,π/2,n[2])⊕LinRange(-π/2,π/2,n[3])⊕LinRange(-π/2,π/2,n[4])⊕LinRange(-π,π,n[5]))
-SphereParameter(n::Values{1,Int}) = SphereTopology(PointArray(0,LinRange(-π,π,n[1])))
-SphereParameter(n::Values{2,Int}) = SphereTopology(LinRange(-π/2,π/2,n[1])⊕LinRange(-π,π,n[2]))
-SphereParameter(n::Values{3,Int}) = SphereTopology(LinRange(-π/2,π/2,n[1])⊕LinRange(-π/2,π/2,n[2])⊕LinRange(-π,π,n[3]))
-SphereParameter(n::Values{4,Int}) = SphereTopology(LinRange(-π/2,π/2,n[1])⊕LinRange(-π/2,π/2,n[2])⊕LinRange(-π/2,π/2,n[3])⊕LinRange(-π,π,n[4]))
-SphereParameter(n::Values{5,Int}) = SphereTopology(LinRange(-π/2,π/2,n[1])⊕LinRange(-π/2,π/2,n[2])⊕LinRange(-π/2,π/2,n[3])⊕LinRange(-π/2,π/2,n[4])⊕LinRange(-π,π,n[5]))
-GeographicParameter(n::Values{2,Int}) = GeographicTopology(LinRange(-π,π,n[1])⊕LinRange(-π/2,π/2,n[2]))
+immersion(t::AbstractArray) = OpenTopology(size(t))
 
 for fun ∈ (:Open,:Cylinder,:Mobius,:Wing,:Mirror,:Clamped,:Torus,:Hopf,:Klein,:Cone,:Tube,:Ball,:Sphere,:Geographic)
     for typ ∈ (Symbol(fun,:Topology),)#Symbol(fun,:Parameter))
@@ -375,21 +335,6 @@ end
          Expr(:call,:Values,[j∉(O-1,O) ? :(@inbounds resize(m.q[$j],i)) : :(@inbounds m.q[$j]) for j ∈ countvalues(1,O)]...),
          :(m.r),
          Expr(:call,:Values,[j≠N ? :(@inbounds m.s[$j]) : :i for j ∈ countvalues(1,N)]...))
-end
-
-resample(m::QuotientTopology{N,L,M,0},i::NTuple{N}=size(m)) where {N,L,M} = QuotientTopology(m.p,m.q,m.r,Values(i))
-@generated function resample(m::QuotientTopology{N,L,O,O},i::NTuple{N}=size(m)) where {N,L,O}
-    Expr(:block,:(perms = $(reverse(Values{L}.(Values{N}(Grassmann.combo(N,L)))))),
-        Expr(:call,:QuotientTopology,:(m.p),
-            Expr(:call,:Values,Expr(:tuple,[:(@inbounds resample(m.q[$j],i[perms[$((j+1)÷2)]])) for j ∈ countvalues(1,O)]...)),
-            :(m.r),Expr(:call,:Values,:i)))
-end
-@generated function resample(m::QuotientTopology{N,L,M,O},i::NTuple{N}=size(m)) where {N,L,M,O}
-    Expr(:block,:(t = invert_q($(Val(O)),m.r)),
-        :(perms = $(reverse(Values{L}.(Values{N}(Grassmann.combo(N,L)))))),
-        Expr(:call,:QuotientTopology,:(m.p),
-            Expr(:call,:Values,Expr(:tuple,[:(@inbounds resample(m.q[$j],i[perms[t[$((j+1)÷2)]]])) for j ∈ countvalues(1,O)]...)),
-            :(m.r),Expr(:call,:Values,:i)))
 end
 
 @pure Base.eltype(::Type{<:QuotientTopology{N}}) where N = Values{N,Int}
