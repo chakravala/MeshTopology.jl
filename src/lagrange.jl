@@ -18,7 +18,7 @@ export LagrangeTopology, LagrangeTriangles, LagrangeTetrahedra, cornertopology
 export totalcornernodes, totaledgesnodes, totalcenternodes
 export cornernodes, edgesnodes, centernodes
 
-@pure simplexnumber(N,n) = Grassmann.binomial(n+N-1,N) # n-th N-Simplex number
+@pure simplexnumber(N,n) = Leibniz.binomial(n+N-1,N) # n-th N-Simplex number
 trinum(n) = simplexnumber(2,n) # triangular number
 tetnum(n) = simplexnumber(3,n) # tetrahedral number
 

@@ -18,6 +18,7 @@ export boundary, interior, incidence, degrees, edges, faces, facets
 export adjacency, antiadjacency, facetsigns, select, rms, unbundle
 #import Grassmann: norm, column, columns, points
 using Base.Threads
+import Leibniz
 
 #initedges(n::Int) = SimplexTopology(Values{2,Int}.(OneTo(n-1),2:n),Base.OneTo(n))
 
@@ -48,13 +49,13 @@ end
 
 antiadjacency(t,cols=reducedcolumns(t),n=nodes(t)) = (A = sparse(t,cols,n); A-transpose(A))
 adjacency(t,cols=reducedcolumns(t),n=nodes(t)) = (A = sparse(t,cols,n); A+transpose(A))
-function SparseArrays.sparse(t::SimplexTopology,cols::Values{N}=reducedcolumns(t),np::Int=nodes(t)) where N
+#=function SparseArrays.sparse(t::SimplexTopology,cols::Values{N}=reducedcolumns(t),np::Int=nodes(t)) where N
     A = spzeros(Int,np,np)
     for c ∈ Grassmann.combo(N,2)
         A += @inbounds sparse(cols[c[1]],cols[c[2]],1,np,np)
     end
     return A
-end
+end=#
 
 edges(t,cols::Values,np=totalnodes(t)) = edges(t,adjacency(t,cols,np))
 edges(t::SimplexTopology{2}) = t

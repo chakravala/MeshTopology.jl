@@ -1,18 +1,20 @@
 name = "MeshTopology"
 uuid = "31b8f0e9-dcd2-4439-9f8c-2c86b5403e47"
 authors = ["Michael Reed"]
-version = "0.2.0"
+version = "0.2.1"
 
 [deps]
 AbstractTensors = "a8e43f4a-99b7-5565-8bf1-0165161caaea"
 StaticVectors = "20fadf95-9e3d-483c-97cd-cab2760e7998"
 SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Leibniz = "edad4870-8a01-11e9-2d75-8f02e448fc59"
 
 [compat]
 julia = "1.3"
 StaticVectors = "1"
 AbstractTensors = "0.8"
+Leibniz = "0.3"
 
 [extras]
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
